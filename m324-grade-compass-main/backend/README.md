@@ -136,3 +136,5 @@ docker compose down -v
 - **`Port 8080 was already in use`**: Anderen Prozess beenden oder mit `--server.port=9090` einen anderen Port wählen.
 - **`./mvnw: Permission denied`**: Skript ausführbar machen mit `chmod +x mvnw`.
 - **Seltsame Build-Fehler nach Änderungen**: `./mvnw clean test` ausführen, um veraltete Build-Ergebnisse zu entfernen.
+
+Test
