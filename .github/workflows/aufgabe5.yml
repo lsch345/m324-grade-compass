@@ -1,0 +1,20 @@
+name: Show Variables
+
+on: push
+
+jobs:
+  info:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Show information
+        env:
+          REPOSITORY: ${{ github.repository }}
+          BRANCH: ${{ github.ref_name }}
+          WORKFLOW: ${{ github.workflow }}
+          JOB: ${{ github.job }}
+        run: |
+          echo "Repository: $REPOSITORY"
+          echo "Branch: $BRANCH"
+          echo "Workflow: $WORKFLOW"
+          echo "Job: $JOB"
