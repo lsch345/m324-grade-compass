@@ -1,0 +1,26 @@
+name: Deployment Workflow
+
+on:
+  push:
+    branches:
+      - main
+      - deployment
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "build"
+
+  test:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "test"
+
+  deployment:
+    needs: test
+    if: github.ref == 'refs/heads/deployment'
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "deployment"
