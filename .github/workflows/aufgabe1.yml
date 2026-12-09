@@ -1,0 +1,26 @@
+name: Build and Test
+
+on: push
+
+jobs:
+  build_1:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "build_1"
+
+  build_2:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "build_2"
+
+  test_1:
+    needs: [build_1, build_2]
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "test_1"
+
+  test_2:
+    needs: [build_1, build_2]
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "test_2"
